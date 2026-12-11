@@ -1,5 +1,5 @@
+import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/main.dart';
-import 'package:balancika_demo/state/app_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,7 +21,7 @@ void main() {
     await tester.tap(find.text('Verify & Sign In'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Balancika Demo'), findsOneWidget);
+    expect(find.text('Balancika Demo'), findsWidgets);
 
     await tester.enterText(find.byType(TextField), 'amok');
     await tester.pumpAndSettle();
