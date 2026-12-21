@@ -1,3 +1,6 @@
+import 'package:balancika_demo/Featured/ECommerce/models/user_profile.dart';
+import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
+import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -16,17 +19,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController _phoneController;
   late final TextEditingController _bioController;
 
+  bool _isInitialized = false;
   bool _isSaving = false;
 
   @override
   void initState() {
     super.initState();
-    // Pre-populate with existing user data
-    _nameController = TextEditingController(text: '');
-    _usernameController = TextEditingController(text: '');
-    _emailController = TextEditingController(text: '');
-    _phoneController = TextEditingController(text: '');
-    _bioController = TextEditingController(text: '');
+    _nameController = TextEditingController();
+    _usernameController = TextEditingController();
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+    _bioController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isInitialized) {
+      final AppStore store = AppScope.of(context);
+      final UserProfile profile = store.userProfile;
+      _nameController.text = profile.name;
+      _usernameController.text = profile.username;
+      _emailController.text = profile.email;
+      _phoneController.text = profile.phone;
+      _bioController.text = profile.bio;
+      _isInitialized = true;
+    }
   }
 
   @override
@@ -44,8 +62,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     setState(() => _isSaving = true);
 
-    // Simulate API request delay
-    await Future.delayed(const Duration(seconds: 1));
+    final AppStore store = AppScope.of(context);
+    store.updateProfile(
+      name: _nameController.text,
+      username: _usernameController.text,
+      email: _emailController.text,
+      phone: _phoneController.text,
+      bio: _bioController.text,
+    );
 
     if (!mounted) return;
     setState(() => _isSaving = false);
@@ -53,13 +77,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Profile updated successfully')),
     );
+
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    }
   }
 
   void _pickAvatar() {
-    // Hook up image_picker here
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Open image picker / camera')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Open image picker / camera')),
+    );
   }
 
   @override

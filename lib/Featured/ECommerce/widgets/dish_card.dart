@@ -1,8 +1,8 @@
 import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/dish.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
-import 'package:balancika_demo/Featured/ECommerce/widgets/icon_circle_button.dart';
 import 'package:balancika_demo/Featured/ECommerce/widgets/dish_image.dart';
+import 'package:balancika_demo/Featured/ECommerce/widgets/icon_circle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DishCard extends StatelessWidget {
@@ -45,7 +45,7 @@ class DishCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 SizedBox(
-                  height: 130,
+                  height: 116,
                   child: Stack(
                     children: <Widget>[
                       Positioned.fill(child: DishImage(image: dish.image)),
@@ -152,13 +152,26 @@ class DishCard extends StatelessWidget {
                       Row(
                         children: <Widget>[
                           Expanded(
-                            child: Text(
-                              rupiah(dish.price),
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.terracottaDeep,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  usd(dish.priceUsd ?? dish.price / rielPerUsd),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.coffee,
+                                  ),
+                                ),
+                                Text(
+                                  riel(dish.price),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.terracottaDeep,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           Tooltip(

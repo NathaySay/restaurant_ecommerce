@@ -1,29 +1,33 @@
 import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
-import 'package:balancika_demo/Featured/ECommerce/data/menu_data.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/dish.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/order.dart';
+import 'package:balancika_demo/Featured/ECommerce/models/user_profile.dart';
 import 'package:balancika_demo/Featured/ECommerce/screens/dish_detail_screen.dart';
 import 'package:balancika_demo/Featured/ECommerce/screens/edit_profile.dart';
+import 'package:balancika_demo/Featured/ECommerce/screens/edit_screen.dart';
+import 'package:balancika_demo/Featured/ECommerce/screens/help_support.dart';
+import 'package:balancika_demo/Featured/ECommerce/screens/login_screen.dart';
+import 'package:balancika_demo/Featured/ECommerce/screens/payment_method.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
-import 'package:balancika_demo/Featured/ECommerce/widgets/icon_circle_button.dart';
-import 'package:balancika_demo/Featured/ECommerce/widgets/section_header.dart';
 import 'package:balancika_demo/Featured/ECommerce/widgets/dish_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
-  void _showSnack(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool _orderUpdatesEnabled = true;
 
   @override
   Widget build(BuildContext context) {
     final AppStore store = AppScope.of(context);
+    final UserProfile user = store.userProfile;
     final List<Dish> favorites = store.favorites
         .map(store.dishById)
         .whereType<Dish>()
@@ -37,147 +41,327 @@ class ProfileScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                Text(
-                  'Profile',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const Spacer(),
-                IconCircleButton(
-                  icon: Icons.edit,
-                  iconSize: 17,
-                  tooltip: 'Edit profile',
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => EditProfileScreen(),
-                      ),
-                    );
-                  },
-                ),
-              ],
+            // ---------- Top Header ----------
+            const Text(
+              'Profile',
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                color: AppColors.coffee,
+                letterSpacing: -0.4,
+              ),
             ),
-            const SizedBox(height: 18),
-            Row(
-              children: <Widget>[
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: <Color>[AppColors.terracotta, AppColors.honey],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: AppColors.terracotta.withValues(alpha: 0.25),
-                        blurRadius: 16,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
+            const SizedBox(height: 2),
+            const Text(
+              'Account, addresses & support',
+              style: TextStyle(fontSize: 12.5, color: AppColors.taupe),
+            ),
+            const SizedBox(height: 16),
+
+            // ---------- User Profile Card ----------
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: AppColors.stroke),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x0A2D1B12),
+                    blurRadius: 12,
+                    offset: Offset(0, 4),
                   ),
-                  alignment: Alignment.center,
-                  child: const Text(
-                    'BK',
-                    style: TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      letterSpacing: 1,
+                ],
+              ),
+              child: Row(
+                children: <Widget>[
+                  Container(
+                    width: 58,
+                    height: 58,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFBE5D6),
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      user.initials,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.terracottaDeep,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        'balancikaDemo',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 2),
-                      const Text(
-                        'sample@mail.com',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: AppColors.taupe,
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          user.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.coffee,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Container(
+                        const SizedBox(height: 2),
+                        Text(
+                          user.phone,
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: AppColors.taupe,
+                          ),
+                        ),
+                        const SizedBox(height: 1),
+                        Text(
+                          user.email,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.taupe,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: 'Edit profile',
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const EditProfileScreen(),
+                          ),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
+                          horizontal: 14,
+                          vertical: 7,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.sand,
-                          borderRadius: BorderRadius.circular(999),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.stroke),
                         ),
                         child: const Text(
-                          'GOLD MEMBER',
+                          'Edit',
                           style: TextStyle(
-                            fontSize: 8.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: AppColors.terracottaDeep,
-                            letterSpacing: 0.8,
                           ),
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            const _MembershipCard(),
-            const SizedBox(height: 24),
-            SectionHeader(
-              title: 'Favorites',
-              subtitle: 'Saved for your next craving',
-              trailing: Text(
-                '${favorites.length}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.taupe,
-                ),
+                ],
               ),
             ),
-            const SizedBox(height: 12),
-            if (favorites.isEmpty)
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.stroke),
-                ),
-                child: const Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.favorite_border_rounded,
-                      size: 18,
-                      color: AppColors.terracotta,
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'Tap the heart on any dish to keep it here for later.',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: AppColors.taupe,
-                        ),
+            const SizedBox(height: 22),
+
+            // ---------- Section 1: YOUR ACCOUNT ----------
+            const Text(
+              'YOUR ACCOUNT',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppColors.taupe,
+                letterSpacing: 1.1,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: AppColors.stroke),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: <Widget>[
+                  _AccountTile(
+                    icon: Icons.location_on,
+                    iconBg: const Color(0xFFFBE5D6),
+                    iconColor: AppColors.terracottaDeep,
+                    title: 'Saved addresses',
+                    subtitle: 'Home · St 240, Daun Penh',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const EditAddressScreen(),
                       ),
                     ),
-                  ],
-                ),
-              )
-            else
+                  ),
+                  const Divider(indent: 64, endIndent: 16),
+                  _AccountTile(
+                    icon: Icons.credit_card,
+                    iconBg: AppColors.sand,
+                    iconColor: AppColors.coffee,
+                    title: 'Payment methods',
+                    subtitle: 'Cash, ABA Bank, ACLEDA, Other',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const PaymentMethodScreen(),
+                      ),
+                    ),
+                  ),
+                  const Divider(indent: 64, endIndent: 16),
+                  _AccountTile(
+                    icon: Icons.help_outline,
+                    iconBg: AppColors.sand,
+                    iconColor: AppColors.coffee,
+                    title: 'Help & Support',
+                    subtitle: 'Live chat, call & FAQs',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HelpSupport(),
+                      ),
+                    ),
+                  ),
+                  const Divider(indent: 64, endIndent: 16),
+                  _AccountTile(
+                    icon: Icons.support_agent,
+                    iconBg: const Color(0xFFE6F4EA),
+                    iconColor: const Color(0xFF1E8E3E),
+                    title: 'Live chat',
+                    subtitleWidget: const Text.rich(
+                      TextSpan(
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: 'Sophea is online',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF1E8E3E),
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' · ~2 min reply',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.taupe,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HelpSupport(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+
+            // ---------- Section 2: PREFERENCES ----------
+            const Text(
+              'PREFERENCES',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppColors.taupe,
+                letterSpacing: 1.1,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: AppColors.stroke),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: const BoxDecoration(
+                      color: AppColors.sand,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.notifications_none,
+                      size: 19,
+                      color: AppColors.coffee,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Order updates',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.coffee,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Rider & kitchen status alerts',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColors.taupe,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Switch(
+                    value: _orderUpdatesEnabled,
+                    activeTrackColor: AppColors.terracotta,
+                    onChanged: (bool value) {
+                      setState(() {
+                        _orderUpdatesEnabled = value;
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // ---------- Favorites Section ----------
+            if (favorites.isNotEmpty) ...<Widget>[
+              Row(
+                children: <Widget>[
+                  const Text(
+                    'Favorites',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.coffee,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${favorites.length}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.taupe,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               SizedBox(
                 height: 152,
                 child: ListView.separated(
@@ -192,13 +376,7 @@ class ProfileScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
-                          boxShadow: const <BoxShadow>[
-                            BoxShadow(
-                              color: Color(0x0F2D1B12),
-                              blurRadius: 16,
-                              offset: Offset(0, 6),
-                            ),
-                          ],
+                          border: Border.all(color: AppColors.stroke),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(18),
@@ -264,77 +442,70 @@ class ProfileScreen extends StatelessWidget {
                   },
                 ),
               ),
-            const SizedBox(height: 24),
-            SectionHeader(
-              title: 'Order history',
-              subtitle:
-                  '$orderCount ${orderCount == 1 ? 'order' : 'orders'} with Balancika',
-            ),
-            const SizedBox(height: 12),
-            if (store.orders.isEmpty)
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.stroke),
-                ),
-                child: const Text(
-                  'No orders yet — your first one is waiting to happen.',
-                  style: TextStyle(fontSize: 11.5, color: AppColors.taupe),
-                ),
-              )
-            else
+              const SizedBox(height: 24),
+            ],
+
+            // ---------- Order History Section ----------
+            if (store.orders.isNotEmpty) ...<Widget>[
+              Row(
+                children: <Widget>[
+                  const Text(
+                    'Order History',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.coffee,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '$orderCount ${orderCount == 1 ? 'order' : 'orders'}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.taupe,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               for (final Order order in store.orders)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: _OrderCard(order: order),
                 ),
-            const SizedBox(height: 10),
-            const SectionHeader(title: 'Account'),
+              const SizedBox(height: 16),
+            ],
+
             const SizedBox(height: 12),
-            Material(
-              color: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-                side: const BorderSide(color: AppColors.stroke),
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.black,
+                backgroundColor: Colors.red,
               ),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: <Widget>[
-                  _SettingsTile(
-                    icon: Icons.location_on,
-                    title: 'Delivery address',
-                    subtitle: RestaurantInfo.address,
-                    onTap: () =>
-                        _showSnack(context, 'Address editing is coming soon.'),
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RestaurantLoginScreen(),
                   ),
-                  const Divider(indent: 60, endIndent: 16),
-                  _SettingsTile(
-                    icon: Icons.credit_card,
-                    title: 'Payment method',
-                    subtitle: 'Cash on delivery',
-                    onTap: () => _showSnack(
-                      context,
-                      'More payment methods are coming soon.',
-                    ),
-                  ),
-                  const Divider(indent: 60, endIndent: 16),
-                  _SettingsTile(
-                    icon: Icons.support_agent,
-                    title: 'Help & support',
-                    subtitle: 'We reply within a day',
-                    onTap: () =>
-                        _showSnack(context, 'Support chat is coming soon.'),
-                  ),
-                ],
+                  (route) => false,
+                );
+              },
+              child: const Text(
+                'LOGOUT',
+                style: TextStyle(color: Colors.white),
               ),
             ),
-            const SizedBox(height: 20),
+
             const Center(
               child: Text(
-                'Balancika Demo · v1.0.0 · Static demo',
-                style: TextStyle(fontSize: 10.5, color: AppColors.taupe),
+                'Balancika Demo · version 1.0.0',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  color: AppColors.taupe,
+                  textBaseline: TextBaseline.alphabetic,
+                ),
               ),
             ),
           ],
@@ -344,86 +515,72 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-class _MembershipCard extends StatelessWidget {
-  const _MembershipCard();
+class _AccountTile extends StatelessWidget {
+  const _AccountTile({
+    required this.icon,
+    required this.iconBg,
+    required this.iconColor,
+    required this.title,
+    this.subtitle,
+    this.subtitleWidget,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color iconBg;
+  final Color iconColor;
+  final String title;
+  final String? subtitle;
+  final Widget? subtitleWidget;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
-      child: Container(
-        padding: const EdgeInsets.all(18),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: <Color>[AppColors.coffee, Color(0xFF4A2E1F)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Stack(
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
           children: <Widget>[
-            Positioned(
-              right: -24,
-              top: -36,
-              child: Container(
-                width: 130,
-                height: 130,
-                decoration: BoxDecoration(
-                  color: AppColors.honey.withValues(alpha: 0.10),
-                  shape: BoxShape.circle,
-                ),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+              child: Icon(icon, size: 19, color: iconColor),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.coffee,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  if (subtitleWidget != null)
+                    subtitleWidget!
+                  else if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.taupe,
+                      ),
+                    ),
+                ],
               ),
             ),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      const Text(
-                        'BALANCIKA REWARDS',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.honey,
-                          letterSpacing: 1.4,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        '1,240 points',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '≈ ៛124,000 off your next order',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.white.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.workspace_premium,
-                    color: AppColors.honey,
-                    size: 24,
-                  ),
-                ),
-              ],
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.taupe,
             ),
           ],
         ),
@@ -516,70 +673,6 @@ class _OrderCard extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _SettingsTile extends StatelessWidget {
-  const _SettingsTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 34,
-              height: 34,
-              decoration: const BoxDecoration(
-                color: AppColors.sand,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 17, color: AppColors.terracottaDeep),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.coffee,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      color: AppColors.taupe,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right, size: 18, color: AppColors.taupe),
-          ],
-        ),
       ),
     );
   }

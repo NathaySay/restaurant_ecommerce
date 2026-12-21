@@ -1,4 +1,5 @@
 import 'package:balancika_demo/Featured/menu/models/menu_item.dart';
+import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DishDetail extends StatelessWidget {
@@ -9,7 +10,7 @@ class DishDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final priceUsd = item.priceUsd ?? item.prices;
-    final priceKhr = item.priceKhr ?? (priceUsd * 4000).toInt();
+    final priceKhr = usdToRiel(priceUsd);
     final imageUrl = item.imageUrl;
 
     return Scaffold(
@@ -37,30 +38,30 @@ class DishDetail extends StatelessWidget {
                       ),
                     )
                   : imageUrl.startsWith('http')
-                      ? Image.network(
-                          imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => Container(
-                            color: Colors.grey[200],
-                            child: const Icon(
-                              Icons.restaurant,
-                              size: 80,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        )
-                      : Image.asset(
-                          imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => Container(
-                            color: Colors.grey[200],
-                            child: const Icon(
-                              Icons.restaurant,
-                              size: 80,
-                              color: Colors.grey,
-                            ),
-                          ),
+                  ? Image.network(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(
+                        color: Colors.grey[200],
+                        child: const Icon(
+                          Icons.restaurant,
+                          size: 80,
+                          color: Colors.grey,
                         ),
+                      ),
+                    )
+                  : Image.asset(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(
+                        color: Colors.grey[200],
+                        child: const Icon(
+                          Icons.restaurant,
+                          size: 80,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ),
             ),
             Padding(
               padding: const EdgeInsets.all(20),
@@ -101,7 +102,7 @@ class DishDetail extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '\$${priceUsd.toStringAsFixed(2)}',
+                        usd(priceUsd),
                         style: const TextStyle(
                           fontSize: 22,
                           color: Color(0xFFD71920),
@@ -119,7 +120,7 @@ class DishDetail extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'KHR ${_formatKhr(priceKhr)}',
+                          riel(priceKhr),
                           style: const TextStyle(
                             fontSize: 13,
                             color: Color(0xFFD71920),
@@ -197,7 +198,7 @@ class DishDetail extends StatelessWidget {
                     item.description.isNotEmpty
                         ? item.description
                         : (item.subtitle ??
-                            'Delicious dish prepared with fresh local ingredients.'),
+                              'Delicious dish prepared with fresh local ingredients.'),
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.5,
@@ -260,13 +261,6 @@ class DishDetail extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  String _formatKhr(int value) {
-    return value.toString().replaceAllMapped(
-      RegExp(r'(\d)(?=(\d{3})+$)'),
-      (m) => '${m[1]},',
     );
   }
 }

@@ -6,6 +6,7 @@ class Dish {
     required this.name,
     required this.description,
     required this.price,
+    this.priceUsd,
     required this.categoryId,
     required this.image,
     required this.rating,
@@ -20,6 +21,7 @@ class Dish {
   final String name;
   final String description;
   final int price;
+  final double? priceUsd;
   final String categoryId;
   final String image;
   final double rating;
@@ -41,7 +43,8 @@ class Dish {
       id: safeId,
       name: item.name,
       description: item.description,
-      price: item.price.round(),
+      price: item.priceKhr,
+      priceUsd: item.price,
       categoryId: normalizedCategory,
       image: item.imageUrl,
       rating: item.rating,

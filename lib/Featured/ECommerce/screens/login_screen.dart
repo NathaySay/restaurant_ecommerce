@@ -134,20 +134,20 @@ class _RestaurantLoginScreenState extends State<RestaurantLoginScreen> {
   }
 
   Widget _buildAppBar() {
+    final bool canPop = Navigator.canPop(context);
     return Container(
       height: 78,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(
-            onPressed: () {
-              if (Navigator.canPop(context)) {
-                Navigator.pop(context);
-              }
-            },
-            icon: const Icon(Icons.arrow_back, color: primaryColor, size: 26),
-          ),
+          if (canPop)
+            IconButton(
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.arrow_back, color: primaryColor, size: 26),
+            )
+          else
+            const SizedBox(width: 48),
           const Text(
             'Restaurant',
             style: TextStyle(

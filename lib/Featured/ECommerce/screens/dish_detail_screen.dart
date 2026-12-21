@@ -2,6 +2,7 @@ import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:balancika_demo/Featured/ECommerce/data/menu_data.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/dish.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/category.dart';
+import 'package:balancika_demo/Featured/ECommerce/models/cart_item.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
@@ -150,7 +151,14 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
 
   void _addToCart(AppStore store) {
     final Dish dish = widget.dish;
-    store.addToCart(dish, quantity: _quantity);
+    final List<CartExtra> selectedExtras = _extraOptions
+        .where((ExtraIngredientOption option) => option.isSelected)
+        .map(
+          (ExtraIngredientOption option) =>
+              CartExtra(id: option.id, name: option.name, price: option.price),
+        )
+        .toList(growable: false);
+    store.addToCart(dish, quantity: _quantity, extras: selectedExtras);
 
     final List<String> selectedNames = _extraOptions
         .where((ExtraIngredientOption opt) => opt.isSelected)
@@ -311,6 +319,23 @@ class _DishDetailScreenState extends State<DishDetailScreen> {
                         dish.name,
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(fontSize: 26, height: 1.2),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        usd(dish.priceUsd ?? dish.price / rielPerUsd),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.coffee,
+                        ),
+                      ),
+                      Text(
+                        riel(dish.price),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.terracottaDeep,
+                        ),
                       ),
                       const SizedBox(height: 10),
                       Wrap(

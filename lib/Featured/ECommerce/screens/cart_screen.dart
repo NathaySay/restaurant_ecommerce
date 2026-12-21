@@ -2,12 +2,13 @@ import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:balancika_demo/Featured/ECommerce/data/menu_data.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/cart_item.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/order.dart';
+import 'package:balancika_demo/Featured/ECommerce/screens/edit_screen.dart';
 import 'package:balancika_demo/Featured/ECommerce/screens/order_success_screen.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
-import 'package:balancika_demo/Featured/ECommerce/widgets/quantity_stepper.dart';
 import 'package:balancika_demo/Featured/ECommerce/widgets/dish_image.dart';
+import 'package:balancika_demo/Featured/ECommerce/widgets/quantity_stepper.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CartScreen extends StatelessWidget {
@@ -117,6 +118,8 @@ class CartScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         _ModeSelector(store: store),
                         const SizedBox(height: 12),
+                        _DeliveryAddressCard(store: store),
+                        const SizedBox(height: 12),
                         _DeliveryHint(store: store),
                         const SizedBox(height: 12),
                         _SummaryCard(store: store),
@@ -187,7 +190,7 @@ class _CartLineCard extends StatelessWidget {
                           ),
                         ),
                         InkWell(
-                          onTap: () => store.removeFromCart(item.dish.id),
+                          onTap: () => store.removeFromCart(item.id),
                           customBorder: const CircleBorder(),
                           child: const Padding(
                             padding: EdgeInsets.all(2),
@@ -201,21 +204,46 @@ class _CartLineCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      rupiah(item.dish.price),
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: AppColors.taupe,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          usd(
+                            item.dish.priceUsd ?? item.dish.price / rielPerUsd,
+                          ),
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: AppColors.coffee,
+                          ),
+                        ),
+                        Text(
+                          riel(item.dish.price),
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            color: AppColors.taupe,
+                          ),
+                        ),
+                      ],
                     ),
+                    for (final CartExtra extra in item.extras)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Text(
+                          '+ ${extra.name} · ${rupiah(extra.price)}',
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            color: AppColors.terracottaDeep,
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 8),
                     Row(
                       children: <Widget>[
                         QuantityStepper(
                           compact: true,
                           quantity: item.quantity,
-                          onIncrement: () => store.increment(item.dish.id),
-                          onDecrement: () => store.decrement(item.dish.id),
+                          onIncrement: () => store.increment(item.id),
+                          onDecrement: () => store.decrement(item.id),
                         ),
                         const Spacer(),
                         Text(
@@ -296,6 +324,152 @@ class _ModeSelector extends StatelessWidget {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DeliveryAddressCard extends StatelessWidget {
+  const _DeliveryAddressCard({required this.store});
+
+  final AppStore store;
+
+  void _editAddress(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => const EditAddressScreen(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (store.mode == DeliveryMode.pickup) {
+      return Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.stroke),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 36,
+              height: 36,
+              decoration: const BoxDecoration(
+                color: AppColors.sand,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.storefront_rounded,
+                size: 18,
+                color: AppColors.terracottaDeep,
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Pickup Location',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.coffee,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    RestaurantInfo.address,
+                    style: TextStyle(fontSize: 11, color: AppColors.taupe),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.stroke),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  color: AppColors.sand,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.location_on_rounded,
+                  size: 18,
+                  color: AppColors.terracottaDeep,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      'Delivery Address',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.coffee,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      '#42, St. 288, Boeng Keng Kang I, Phnom Penh',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11, color: AppColors.taupe),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () => _editAddress(context),
+                child: const Text('Edit', style: TextStyle(fontSize: 12)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.cream,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Row(
+              children: <Widget>[
+                Icon(Icons.schedule_rounded, size: 14, color: AppColors.taupe),
+                SizedBox(width: 6),
+                Text(
+                  'Estimated Delivery: 20 – 30 mins',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.coffee,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -1,11 +1,11 @@
 class AddressModel {
   final String id;
-  final String label; // e.g. 'Home', 'Work', 'Condo'
-  final String streetAddress; // e.g. 'St 288, House #45'
-  final String district; // e.g. 'Boeng Keng Kang 1'
-  final String city; // e.g. 'Phnom Penh'
-  final String? apartmentDetails; // e.g. 'Apt 4B, 3rd Floor'
-  final String? note; // e.g. 'Leave at front desk'
+  final String label;
+  final String streetAddress;
+  final String district;
+  final String city;
+  final String? apartmentDetails;
+  final String? note;
   final double latitude;
   final double longitude;
   final bool isDefault;

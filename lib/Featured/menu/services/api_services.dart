@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:balancika_demo/Featured/menu/models/menu_item.dart';
 
 class ApiServices {
-  static const defaultBaseUrl = 'http://192.168.123.123:8080/api/items-menu';
+  static const defaultBaseUrl = 'http://192.168.123.155:8080/api/items-menu';
 
   ApiServices({this.baseUrl = defaultBaseUrl});
 
@@ -37,13 +37,12 @@ class ApiServices {
       id: '1',
       name: 'Amok Trey',
       subtitle: 'Steamed fish curry in coconut milk',
-      description:
-          'Steamed fish curry in coconut milk with kroeung paste, gently cooked in banana leaves.',
+      description: 'Steamed fish curry in coconut milk with kroeung paste, gently cooked in banana leaves.',
       category: 'Soups',
       categoryId: 'soup',
       prices: 3.75,
       priceUsd: 3.75,
-      priceKhr: 15000,
+      priceKhr: 15375,
       imageUrl: 'assets/images/fish-amok.jpg',
       preparationTimes: 25,
       khmerName: 'អាម៉ុកត្រី',
@@ -52,13 +51,12 @@ class ApiServices {
       id: '2',
       name: 'Beef Lok Lak',
       subtitle: 'Wok-seared beef cubes in oyster sauce',
-      description:
-          'Wok-seared beef cubes marinated in oyster sauce and Kampot pepper with lime dip.',
+      description: 'Wok-seared beef cubes marinated in oyster sauce and Kampot pepper with lime dip.',
       category: 'Grilled',
       categoryId: 'grill',
       prices: 5.00,
       priceUsd: 5.00,
-      priceKhr: 20000,
+      priceKhr: 20500,
       imageUrl: 'assets/images/beef-lok-lak.jpg',
       preparationTimes: 20,
       spicyLevels: 1,
@@ -68,13 +66,12 @@ class ApiServices {
       id: '3',
       name: 'Bai Sach Chrouk',
       subtitle: 'Grilled pork over broken rice',
-      description:
-          'Thinly sliced pork marinated in garlic and coconut milk, grilled over charcoal.',
+      description: 'Thinly sliced pork marinated in garlic and coconut milk, grilled over charcoal.',
       category: 'Rice & Bowls',
       categoryId: 'rice',
       prices: 2.50,
       priceUsd: 2.50,
-      priceKhr: 10000,
+      priceKhr: 10250,
       imageUrl: 'assets/images/bai-sach-chrouk.jpg',
       preparationTimes: 15,
       khmerName: 'បាយសាច់ជ្រូក',

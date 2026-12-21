@@ -13,6 +13,10 @@ const List<String> _monthNames = <String>[
   'Dec',
 ];
 
+const int rielPerUsd = 4100;
+
+int usdToRiel(num amountUsd) => (amountUsd * rielPerUsd).round();
+
 /// Formats an amount in Cambodian Riel, e.g. 45000 -> "៛45,000".
 String riel(int amount) {
   final String digits = amount.toString();
@@ -24,11 +28,10 @@ String riel(int amount) {
       buffer.write(',');
     }
   }
-  return '\$$buffer';
+  return '៛$buffer';
 }
 
-/// Backward compatibility alias for usd.
-String usd(int amount) => riel(amount);
+String usd(num amount) => '\$${amount.toStringAsFixed(2)}';
 
 /// Backward compatibility alias for rupiah.
 String rupiah(int amount) => riel(amount);

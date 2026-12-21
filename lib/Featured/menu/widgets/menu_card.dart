@@ -1,5 +1,6 @@
 import 'package:balancika_demo/Featured/menu/models/menu_item.dart';
 import 'package:balancika_demo/Featured/menu/screens/dish_detail.dart';
+import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MenuCard extends StatelessWidget {
@@ -10,7 +11,8 @@ class MenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final price = item.priceUsd ?? item.prices;
+    final priceUsd = item.priceUsd ?? item.prices;
+    final int priceKhr = usdToRiel(priceUsd);
     final imageUrl = item.imageUrl;
 
     return InkWell(
@@ -34,16 +36,16 @@ class MenuCard extends StatelessWidget {
                 child: imageUrl == null || imageUrl.isEmpty
                     ? _imagePlaceholder()
                     : imageUrl.startsWith('http')
-                        ? Image.network(
-                            imageUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => _imagePlaceholder(),
-                          )
-                        : Image.asset(
-                            imageUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => _imagePlaceholder(),
-                          ),
+                    ? Image.network(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => _imagePlaceholder(),
+                      )
+                    : Image.asset(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => _imagePlaceholder(),
+                      ),
               ),
             ),
             Padding(
@@ -65,12 +67,25 @@ class MenuCard extends StatelessWidget {
                     style: const TextStyle(color: Colors.grey, fontSize: 12),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    '\$${price.toStringAsFixed(2)}',
-                    style: const TextStyle(
-                      color: Colors.red,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        usd(priceUsd),
+                        style: const TextStyle(
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        riel(priceKhr),
+                        style: const TextStyle(
+                          color: Colors.black54,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -1,5 +1,6 @@
 import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/order.dart';
+import 'package:balancika_demo/Featured/ECommerce/models/cart_item.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
@@ -161,14 +162,31 @@ class _ReceiptCard extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Text(
-                      '${line.quantity} × ${line.name}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.inkSoft,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          '${line.quantity} × ${line.name}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.inkSoft,
+                          ),
+                        ),
+                        if (line.extras.isNotEmpty)
+                          Text(
+                            line.extras
+                                .map((CartExtra extra) => extra.name)
+                                .join(', '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: AppColors.taupe,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(width: 8),

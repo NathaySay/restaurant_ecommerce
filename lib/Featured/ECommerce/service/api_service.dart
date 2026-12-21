@@ -15,7 +15,7 @@ class ApiServiceException implements Exception {
 
 class ApiService {
   static const String defaultBaseUrl =
-      'http://192.168.123.123:8080/api/items-menu';
+      'http://192.168.123.155:8080/api/menu-items';
 
   ApiService({
     String baseUrl = defaultBaseUrl,

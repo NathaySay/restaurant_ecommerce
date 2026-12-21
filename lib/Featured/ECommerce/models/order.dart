@@ -48,13 +48,18 @@ class OrderLine {
     required this.name,
     required this.quantity,
     required this.price,
+    this.extras = const <CartExtra>[],
   });
 
   final String name;
   final int quantity;
   final int price;
+  final List<CartExtra> extras;
 
-  int get total => price * quantity;
+  int get extrasTotal =>
+      extras.fold<int>(0, (int sum, CartExtra extra) => sum + extra.price);
+
+  int get total => (price + extrasTotal) * quantity;
 }
 
 class Order {

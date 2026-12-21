@@ -1,9 +1,13 @@
+import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
+
 class MenuItemModel {
   final String id;
   final String name;
   final String category;
   final String? categoryId;
   final String description;
+
+  /// The API's original price value, in USD.
   final double price;
   final String imageUrl;
   final bool available;
@@ -31,8 +35,15 @@ class MenuItemModel {
     this.reviewCount = 0,
   });
 
+  int get priceKhr => usdToRiel(price);
+
   factory MenuItemModel.fromJson(Map<String, dynamic> json) {
     final dynamic rawIngredients = json['ingredients'];
+    final dynamic rawUsdPrice =
+        json['priceUsd'] ?? json['price'] ?? json['prices'];
+    final double priceUsd = rawUsdPrice != null
+        ? _numberValue(rawUsdPrice)
+        : _numberValue(json['priceKhr']) / rielPerUsd;
 
     return MenuItemModel(
       id: (json['id'] ?? json['_id'] ?? '').toString(),
@@ -42,12 +53,7 @@ class MenuItemModel {
           ? null
           : _stringValue(json['categoryId']),
       description: _stringValue(json['description']),
-      price: _numberValue(
-        json['priceKhr'] ??
-            (json['priceUsd'] == null
-                ? json['price'] ?? json['prices']
-                : _numberValue(json['priceUsd']) * 4000),
-      ),
+      price: priceUsd,
       imageUrl: _stringValue(json['imageUrl'] ?? json['image']),
       available: json['available'] is bool ? json['available'] as bool : true,
       ingredients: rawIngredients is List
@@ -71,6 +77,8 @@ class MenuItemModel {
     if (categoryId != null) 'categoryId': categoryId,
     'description': description,
     'price': price,
+    'priceUsd': price,
+    'priceKhr': priceKhr,
     'imageUrl': imageUrl,
     'available': available,
     'ingredients': ingredients,

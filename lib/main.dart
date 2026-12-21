@@ -1,4 +1,3 @@
-import 'package:balancika_demo/Featured/ECommerce/data/menu_data.dart';
 import 'package:balancika_demo/Featured/ECommerce/screens/login_screen.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
@@ -6,7 +5,7 @@ import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(BalancikaApp(store: AppStore(seedOrders: seedOrders())));
+  runApp(BalancikaApp(store: AppStore()));
 }
 
 class BalancikaApp extends StatelessWidget {
