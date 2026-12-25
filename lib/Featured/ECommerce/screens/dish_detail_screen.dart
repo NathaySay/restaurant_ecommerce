@@ -1,14 +1,14 @@
 import 'package:balancika_demo/Featured/ECommerce/core/format.dart';
 import 'package:balancika_demo/Featured/ECommerce/data/menu_data.dart';
-import 'package:balancika_demo/Featured/ECommerce/models/dish.dart';
-import 'package:balancika_demo/Featured/ECommerce/models/category.dart';
 import 'package:balancika_demo/Featured/ECommerce/models/cart_item.dart';
+import 'package:balancika_demo/Featured/ECommerce/models/category.dart';
+import 'package:balancika_demo/Featured/ECommerce/models/dish.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_scope.dart';
 import 'package:balancika_demo/Featured/ECommerce/state/app_store.dart';
 import 'package:balancika_demo/Featured/ECommerce/theme/app_theme.dart';
+import 'package:balancika_demo/Featured/ECommerce/widgets/dish_image.dart';
 import 'package:balancika_demo/Featured/ECommerce/widgets/icon_circle_button.dart';
 import 'package:balancika_demo/Featured/ECommerce/widgets/quantity_stepper.dart';
-import 'package:balancika_demo/Featured/ECommerce/widgets/dish_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExtraIngredientOption {

@@ -492,17 +492,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   (route) => false,
                 );
               },
+
               child: const Text(
                 'LOGOUT',
                 style: TextStyle(color: Colors.white),
               ),
             ),
 
+            const SizedBox(height: 12),
             const Center(
               child: Text(
                 'Balancika Demo · version 1.0.0',
                 style: TextStyle(
-                  fontSize: 10.5,
+                  fontSize: 12,
                   color: AppColors.taupe,
                   textBaseline: TextBaseline.alphabetic,
                 ),
